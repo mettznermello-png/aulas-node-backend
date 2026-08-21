@@ -1,56 +1,17 @@
-import express from 'express'
-import carros from '../repository/carro.js'
+import express from "express"
+import ControllerCarro from "../controller/carro.js"
 
 const router = express.Router()
 
 //Buscar todos
-router.get("/todos", (req, res) => {
-    res
-    .send ({
-        message: carros
-    })
-})
+router.get("/todos", ControllerCarro.Buscar)
 //Buscar um
-router.get("/um:id", (req, res) => {
-    const id = req.params.id
-
-    const carro = carros.find(it => it.id === id)
-
-    res
-    .send ({
-        message: carro
-    })
-})
+router.get("/um:id", ControllerCarro.Um)
 //Criar
-router.post("/criar", (req, res) => {
-    const { id, marca, ano } = req.body
-
-    if ( !id || !marca || !ano) {
-        res
-        .status(500)
-        .send({ message: "Favor informar todos os dados"})
-        return
-    }
-
-    carros.push({ id, marca, ano })
-    res
-    .send({ 
-        message: "Cadastrado com susseso"
-    })
-})
+router.post("/criar", ControllerCarro.Criar)
 //Alterar
-router.post("/alterar", (req, res) => {
-    as
-})
+router.post("/alterar", ControllerCarro.Alterar)
 //Deletar
-router.post("/delete", (req, res) => {
-    const id = req.body.id
-
-    carros
-    .splice(it => it.id === id, 1)
-
-    res
-    .send( "Deletado")
-})
+router.post("/delete", ControllerCarro.Delete)
 
 export default router
