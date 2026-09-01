@@ -1,12 +1,11 @@
-import RepositoryCarro from "../repository/carro.js"
 import ServiceCarro from "../service/carro.js"
 
 class ControllerCarro {
 
     //core
-    Buscar(_, res) {
+    async Buscar(_, res) {
         try {
-            const carros = ServiceCarro.Buscar()
+            const carros = await ServiceCarro.Buscar()
 
             res
             .status(200)
@@ -18,11 +17,11 @@ class ControllerCarro {
         }
     }
 
-    Um(req, res) {
+    async Um(req, res) {
         try {
             const { id } = req.params.id
 
-            const carro = ServiceCarro.Um(id)
+            const carro = await ServiceCarro.Um(id)
 
             if (!id || !marca || !ano) {
                 res
@@ -44,11 +43,11 @@ class ControllerCarro {
         }
     }
 
-    Criar(req, res) {
+    async Criar(req, res) {
         try {
             const { id, marca, ano } = req.body
 
-            ServiceCarro.Criar(id, marca, ano)
+            await ServiceCarro.Criar(id, marca, ano)
 
             res
             .status(201)
@@ -62,10 +61,10 @@ class ControllerCarro {
         }
     }
 
-    Alterar(req, res) {
+    async Alterar(req, res) {
         try {
 
-            ServiceCarro.Alterar
+            await ServiceCarro.Alterar
 
         } catch (error) {
             res.stauts(500).send({
@@ -75,11 +74,11 @@ class ControllerCarro {
 
     }
 
-    Delete(req, res) {
+    async Delete(req, res) {
         try {
             const batata = req.body.id
 
-            ServiceCarro.Delete(batata)
+            await ServiceCarro.Delete(batata)
 
             res
             .status(204)
