@@ -1,38 +1,45 @@
-import RepositoryCarro from "../repository/carro.js"
+import RepositoryUsuario from "../repository/usuario.js"
 
-class ServiceCarro {
+class ServiceUsuario {
 
     //core
     async Buscar() {
-        return RepositoryCarro.Find()
+        return RepositoryUsuario.Find()
     }
 
     Um(id) {
         if (!id) {
             throw new Error("Favor informar o ID")
         }
-        const carro = RepositoryCarro.Find(it => it.id === id)
+        const usuario = RepositoryUsuario.Find(it => it.id === id)
 
-        if (!carro) {
-            throw new Error(`Favor informar o ID ${id} de um carro existente`)
+        if (!usuario) {
+            throw new Error(`Favor informar o ID ${id} de um usuario existente`)
         }
 
-        return carro
+        return usuario
     }
 
     //Função(parametros, parametros, parametros, parametros, parametros) 
-    async Criar(id, marca, ano) {
-        if (!id || !marca || !ano) {
+    async Criar(email, senha) {
+        if ( !email || !senha) {
             throw new Error({ message: "Favor informar todos os dados" })
         }
 
-        await RepositoryCarro.push({ id, marca, ano })
+        const usuario = await RepositoryUsuario.Create(email, senha)
 
-        return { id, marca, ano }
+        return usuario
     }
 
     async Alterar() { 
-        //fazer dps nessa porra do klr vtnc PC fudido da porra
+        if(!id || !email|| !senha) {
+            throw new Error(
+                "Favor informar krl, fdp"
+            )
+        }
+        const alterar = await RepositoryUsuario.Update(id, email, senha)
+
+        return alterar
     }
 
     async Delete(id) {
@@ -40,11 +47,10 @@ class ServiceCarro {
             throw new Error({ message: "Favor informar todos os dados" })
         }
 
-        await RepositoryCarro
-            .splice(it => it.id === id, 1)
+        const usuario = await RepositoryUsuario.Delete(id)
 
-        return id
+        return usuario
     }
 }
 
-export default new ServiceCarro
+export default new ServiceUsuario

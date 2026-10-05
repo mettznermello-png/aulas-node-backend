@@ -1,4 +1,4 @@
-import ServiceCarro from "../service/carro.js"
+import ServiceCarro from "../service/usuario.js"
 
 class ControllerCarro {
 
@@ -45,9 +45,9 @@ class ControllerCarro {
 
     async Criar(req, res) {
         try {
-            const { id, marca, ano } = req.body
+            const {  marca, ano } = req.body
 
-            await ServiceCarro.Criar(id, marca, ano)
+            await ServiceCarro.Criar( marca, ano)
 
             res
             .status(201)
@@ -63,8 +63,8 @@ class ControllerCarro {
 
     async Alterar(req, res) {
         try {
-
-            await ServiceCarro.Alterar
+            const {id, marca, ano} = req.params
+            await ServiceCarro.Alterar(id, marca, ano)
 
         } catch (error) {
             res.stauts(500).send({
